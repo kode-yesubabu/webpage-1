@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clearwave - Landing Page</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Color Variables (Root Settings) */
+    :root {
+      --accent:       #1A7A6E;
+      --accent-mid:   #2A9D8F;
+      --accent-light: #5BBFB5;
+      --text-1:       #0D1E1C;
+      --text-2:       #3A5C58;
+      --text-3:       #6B8C88;
+      --border:       rgba(13, 30, 28, 0.08);
+      --bg-light:     #f4faf8;
+    }
+    /* 1. Base Styles */
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      /* Soft green radial gradient using our brand variables */
+      background: radial-gradient(circle at 0% 10%, var(--bg-light) 0%, #f9fdfd 50%, #ffffff 100%);
+      color: var(--text-1);
+    }
+    a {
+      text-decoration: none;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 30px;
+      padding: 20px;
+    }
+    .flex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* 2. Navigation Bar */
+    .navbar {
+      height: 90px;
+     
+    }
+    .id1{
+    color:black;
+    }
+    .id2{
+      color:var(--accent-mid);
+    }
+    .logo {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 24px;
+    }
+    .logo span {
+      font-size: 32px;
+      margin-right: 6px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin: 0 16px;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .btn-signin {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-right: 20px;
+    }
+    .btn-signin:hover {
+      color: var(--accent);
+    }
+    .btn-trial {
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    /* 3. Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 0 100px 0;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-left {
+      flex: 1;
+      min-width: 320px;
+      max-width: 550px;
+    }
+    .hero-right {
+      flex: 1;
+      min-width: 320px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    /* Left Hero Content */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+    .badge-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      margin-right: 8px;
+      font-size: 10px;
+    }
+    .hero-title {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text-1);
+      margin: 0 0 20px 0;
+    }
+    .hero-title-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero-desc {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-2);
+      margin: 0 0 40px 0;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+    .btn-green {
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .btn-light {
+      background-color: rgba(91, 191, 181, 0.08);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .hero-trust {
+      display: flex;
+      gap: 30px;
+      
+      padding-top: 24px;
+    }
+    .trust-item {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .trust-icon {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    /* Right Hero Visuals (Card) */
+    .dashboard-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 60px -15px rgba(13, 30, 28, 0.12);
+    }
+    .window-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-red { background-color: #ff5f56; }
+    .dot-yellow { background-color: #ffbd2e; }
+    .dot-green { background-color: #27c93f; }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 24px;
+    }
+    /* Rounded Bar Chart */
+    .chart-container {
+      height: 100px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .chart-track {
+      width: 32px;
+      height: 100%;
+      background-color: #f1f5f9;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .chart-fill {
+      background-color: #cbd5e1;
+      border-radius: 6px;
+    }
+    .chart-fill.active {
+      background-color: var(--accent);
+    }
+    /* Metrics Row */
+    .metrics-row {
+      display: flex;
+      gap: 12px;
+    }
+    .metric-box {
+      flex: 1;
+      background-color: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .metric-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin: 4px 0;
+    }
+    .metric-change {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-mid);
+    }
+    /* Floating elements */
+    .float-top {
+      position: absolute;
+      top: 15px;
+      right: -15px;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 18px;
+      box-shadow: 0 15px 30px rgba(26, 122, 110, 0.2);
+      width: 110px;
+    }
+    .float-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: -15px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 1px 20px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      width: 240px;
+    }
+    .float-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 12px;
+    }
+    /* Brands Footer Section */
+    .brands {
+      margin-top: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+    .brands-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .brands-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0.8;
+    }
+    .brand-item {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-2);
+    }
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-light);
+      margin: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- 1. Navigation Bar -->
+    <div class="navbar flex-row">
+      <h1>
+        <span class="id1">clear</span><span class= "id2">wave</span>
+      </h1>
+    
+      <div class="nav-links">
+        <a href="#">App</a>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Reviews</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <a href="#" class="btn-signin">Sign in</a>
+        <a href="#" class="btn-trial">Start Free Trial</a>
+      </div>
+    </div>
+    <!-- 2. Hero Section -->
+    <div class="hero">
+      
+      <!-- Left Content Column -->
+      <div class="hero-left">
+        
+        <div class="badge">
+          <span class="badge-star">✦</span>
+          Rated <span style="font-weight: 700; color: var(--accent);">#1 Productivity SaaS</span> of 2024
+        </div>
+        <h1 class="hero-title">
+          Your workflow,<br>
+          <span class="hero-title-italic">finally clear.</span>
+        </h1>
+        <p class="hero-desc">
+          Clearwave unifies your team's projects, data, and communication into one calm, focused surface. Less noise, more done.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-green">Start Free — No Card <span style="margin-left: 8px;">→</span></a>
+          <a href="#" class="btn-light"><span style="margin-right: 8px;">▶</span> See it in action</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield-check" viewBox="0 0 16 16">
+  <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/>
+  <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
+</svg></span> SOC 2 Certified</div>
+          <div class="trust-item"><span class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-lightning-charge" viewBox="0 0 16 16">
+  <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09zM4.157 8.5H7a.5.5 0 0 1 .478.647L6.11 13.59l5.732-6.09H9a.5.5 0 0 1-.478-.647L9.89 2.41z"/>
+</svg></span> 99.9% Uptime SLA</div>
+          <div class="trust-item"><span class="trust-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
+  <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+</svg></span> 50k+ Teams</div>
+        </div>
+      </div>
+      <!-- Right Dashboard Column -->
+      <div class="hero-right">
+        
+        <div class="dashboard-card">
+          
+          <div class="window-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="card-title">Team Performance</div>
+          <!-- Rounded Bar Chart with background slots/tracks -->
+          <div class="chart-container">
+            <div class="chart-track"><div class="chart-fill" style="height: 40%;"></div></div>
+            <div class="chart-track"><div class="chart-fill" style="height: 55%;"></div></div>
+            <div class="chart-track"><div class="chart-fill" style="height: 48%;"></div></div>
+            <div class="chart-track"><div class="chart-fill active" style="height: 75%;"></div></div>
+            <div class="chart-track"><div class="chart-fill" style="height: 60%;"></div></div>
+            <div class="chart-track"><div class="chart-fill" style="height: 68%;"></div></div>
+            <div class="chart-track"><div class="chart-fill active" style="height: 85%;"></div></div>
+            <div class="chart-track"><div class="chart-fill active" style="height: 95%;"></div></div>
+          </div>
+          <!-- 3 Stats Boxes -->
+          <div class="metrics-row">
+            
+            <div class="metric-box">
+              <div class="metric-value">94%</div>
+              <div class="metric-label">Task Rate</div>
+              <div class="metric-change">+12%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">2.4k</div>
+              <div class="metric-label">Active Users</div>
+              <div class="metric-change">+8%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">18h</div>
+              <div class="metric-label">Saved / week</div>
+              <div class="metric-change">+24%</div>
+            </div>
+          </div>
+        </div>
+        <!-- Overlapping Badge: Output percentage -->
+        <div class="float-top">
+          <div style="font-size: 18px; font-weight: 800; margin-bottom: 2px;">▲ 34%</div>
+          <div style="font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.85); line-height: 1.2;">Output this week</div>
+        </div>
+        <!-- Overlapping Badge: Slack Connected -->
+        <div class="float-bottom">
+          <div class="float-icon">✦</div>
+          <div style="display: flex; flex-direction: column;">
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-1); margin-bottom: 2px;">New integration</span>
+            <span style="font-size: 10px; font-weight: 500; color: var(--text-3);">Slack connected · just now</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    <!-- 3. Trusted By / Brands Footer -->
+    <div class="brands">
+      <div class="brands-title">Trusted by forward-thinking teams at</div>
+      
+      <div class="brands-grid">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-microsoft" viewBox="0 0 16 16">
+  <path d="M7.462 0H0v7.19h7.462zM16 0H8.538v7.19H16zM7.462 8.211H0V16h7.462zm8.538 0H8.538V16H16z"/>
+</svg>
+        <div class="brand-item">Nexaflow</div>
+        
+        <span class="divider-dot"></span>
+        <div class="brand-item"><span style="margin-right: 6px;">◔</span>Meridian</div>
+        <span class="divider-dot"></span>
+        <div class="brand-item"><span style="margin-right: 6px;">▲</span>Vanta Labs</div>
+        <span class="divider-dot"></span>
+        <div class="brand-item"><span style="margin-right: 6px;">■</span>Pulsar HQ</div>
+        <span class="divider-dot"></span>
+        <div class="brand-item"><span style="margin-right: 6px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg></span>Arclight</div>
+        <span class="divider-dot"></span>
+        <div class="brand-item"><span style="margin-right: 6px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-handbag-fill" viewBox="0 0 16 16">
+  <path d="M8 1a2 2 0 0 0-2 2v2H5V3a3 3 0 1 1 6 0v2h-1V3a2 2 0 0 0-2-2M5 5H3.36a1.5 1.5 0 0 0-1.483 1.277L.85 13.13A2.5 2.5 0 0 0 3.322 16h9.355a2.5 2.5 0 0 0 2.473-2.87l-1.028-6.853A1.5 1.5 0 0 0 12.64 5H11v1.5a.5.5 0 0 1-1 0V5H6v1.5a.5.5 0 0 1-1 0z"/>
+</svg></span>Korova Co.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>>
