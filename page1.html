@@ -3,10 +3,8 @@
 <head>
   <title>Clearwave - Landing Page</title>
   
-  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
   <style>
-    /* CSS Color Variables (Root Settings) */
     :root {
       --accent:       #1A7A6E;
       --accent-mid:   #2A9D8F;
@@ -17,11 +15,9 @@
       --border:       rgba(13, 30, 28, 0.08);
       --bg-light:     #f4faf8;
     }
-    /* 1. Base Styles */
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      /* Soft green radial gradient using our brand variables */
       background: radial-gradient(circle at 0% 10%, var(--bg-light) 0%, #f9fdfd 50%, #ffffff 100%);
       color: var(--text-1);
     }
@@ -38,7 +34,6 @@
       justify-content: space-between;
       align-items: center;
     }
-    /* 2. Navigation Bar */
     .navbar {
       height: 90px;
      
@@ -105,7 +100,6 @@
       justify-content: center;
       position: relative;
     }
-    /* Left Hero Content */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -186,7 +180,6 @@
       color: var(--accent);
       margin-right: 6px;
     }
-    /* Right Hero Visuals (Card) */
     .dashboard-card {
       width: 100%;
       max-width: 480px;
@@ -216,7 +209,6 @@
       color: var(--text-1);
       margin-bottom: 24px;
     }
-    /* Rounded Bar Chart */
     .chart-container {
       height: 100px;
       display: flex;
@@ -239,7 +231,6 @@
     .chart-fill.active {
       background-color: var(--accent);
     }
-    /* Metrics Row */
     .metrics-row {
       display: flex;
       gap: 12px;
@@ -267,7 +258,6 @@
       font-weight: 700;
       color: var(--accent-mid);
     }
-    /* Floating elements */
     .float-top {
       position: absolute;
       top: 15px;
@@ -304,7 +294,6 @@
       margin-right: 12px;
       font-size: 12px;
     }
-    /* Brands Footer Section */
     .brands {
       margin-top: 20px;
       padding: 40px;
@@ -343,7 +332,6 @@
 <body>
   <div class="container">
     
-    <!-- 1. Navigation Bar -->
     <div class="navbar flex-row">
       <h1>
         <span class="id1">clear</span><span class= "id2">wave</span>
@@ -361,10 +349,8 @@
         <a href="#" class="btn-trial">Start Free Trial</a>
       </div>
     </div>
-    <!-- 2. Hero Section -->
     <div class="hero">
       
-      <!-- Left Content Column -->
       <div class="hero-left">
         
         <div class="badge">
@@ -395,7 +381,7 @@
 </svg></span> 50k+ Teams</div>
         </div>
       </div>
-      <!-- Right Dashboard Column -->
+      
       <div class="hero-right">
         
         <div class="dashboard-card">
@@ -406,7 +392,7 @@
             <span class="dot dot-green"></span>
           </div>
           <div class="card-title">Team Performance</div>
-          <!-- Rounded Bar Chart with background slots/tracks -->
+          
           <div class="chart-container">
             <div class="chart-track"><div class="chart-fill" style="height: 40%;"></div></div>
             <div class="chart-track"><div class="chart-fill" style="height: 55%;"></div></div>
@@ -417,7 +403,7 @@
             <div class="chart-track"><div class="chart-fill active" style="height: 85%;"></div></div>
             <div class="chart-track"><div class="chart-fill active" style="height: 95%;"></div></div>
           </div>
-          <!-- 3 Stats Boxes -->
+        
           <div class="metrics-row">
             
             <div class="metric-box">
@@ -437,12 +423,12 @@
             </div>
           </div>
         </div>
-        <!-- Overlapping Badge: Output percentage -->
+    
         <div class="float-top">
           <div style="font-size: 18px; font-weight: 800; margin-bottom: 2px;">▲ 34%</div>
           <div style="font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.85); line-height: 1.2;">Output this week</div>
         </div>
-        <!-- Overlapping Badge: Slack Connected -->
+  
         <div class="float-bottom">
           <div class="float-icon">✦</div>
           <div style="display: flex; flex-direction: column;">
@@ -453,7 +439,6 @@
       </div>
       
     </div>
-    <!-- 3. Trusted By / Brands Footer -->
     <div class="brands">
       <div class="brands-title">Trusted by forward-thinking teams at</div>
       
